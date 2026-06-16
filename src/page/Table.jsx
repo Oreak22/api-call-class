@@ -12,7 +12,6 @@ const Table = () => {
         setLoading(true);
         // api url
         const url = "http://localhost:3000/table";
-
         // using axios to fetch data from our backend
         const apiData = await axios.get(url);
         console.log(apiData);
@@ -28,6 +27,16 @@ const Table = () => {
     getData();
   }, []);
 
+  const handleDelete = async (id) => {
+    try {
+      await axios.delete(`http://localhost:3000/delete/${id}`);
+
+      // setData(data.filter((item) => item.id !== id));
+    } catch (err) {
+      console.log(err);
+    }
+  };
+
   if (loading) return <Loader />;
 
   return (
@@ -39,6 +48,7 @@ const Table = () => {
             <th scope="col">First</th>
             <th scope="col">Last</th>
             <th scope="col">email</th>
+            <th scope="col">Delete</th>
           </tr>
         </thead>
         <tbody>
@@ -56,6 +66,14 @@ const Table = () => {
                 <td>{item.firstName}</td>
                 <td>{item.lastName}</td>
                 <td>{item.email}</td>
+                <td>
+                  <button
+                    className="btn btn-danger"
+                    onClick={() => handleDelete(item._id)}
+                  >
+                    Delete
+                  </button>
+                </td>
               </tr>
             );
           })}
